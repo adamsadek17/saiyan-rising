@@ -925,7 +925,7 @@ function heroLocked(h){ return !!h.lockCost && !META.unlocked[h.id]; }
 const HEROES = {
   goku: {
     id:'goku', name:'Goku', role:'Earth-Raised Saiyan', color:'#ff7a1a', letter:'G',
-    baseHP:140, baseKI:100, atk:18, def:12,
+    baseHP:140, baseKI:100, atk:20, def:13,
     ultimate:'Kamehameha', beam:'#4fc3ff',
     skin:'#f0b78c', eyes:'#181818', suit:'gi', look:{headband:'#b8322c'},
     forms:[
@@ -933,12 +933,12 @@ const HEROES = {
       {name:'Kaioken', threshold:25, mult:1.4, color:'#ff4d4d', hairStyle:'spiky', hair:'#1a1a1a', outfit:'#1f8f86', accent:'#b8322c', rage:true},
       {name:'Super Saiyan', threshold:50, mult:1.9, color:'#ffe14d', hairStyle:'spiky', hair:'#ffe14d', outfit:'#1f8f86', accent:'#b8322c'},
       {name:'Super Saiyan 2', threshold:75, mult:2.5, color:'#fff59a', hairStyle:'spiky', hair:'#fff29a', outfit:'#1f8f86', accent:'#b8322c'},
-      {name:'Super Saiyan 3', threshold:100, mult:3.3, color:'#ffd23f', hairStyle:'long', hair:'#ffd23f', outfit:'#1f8f86', accent:'#b8322c', noBrows:true},
+      {name:'Super Saiyan 3', threshold:100, mult:3.6, color:'#ffd23f', hairStyle:'long', hair:'#ffd23f', outfit:'#1f8f86', accent:'#b8322c', noBrows:true},
     ]
   },
   vegeta: {
     id:'vegeta', name:'Vegeta', role:'Prideful Prince', color:'#3fc7ff', letter:'V',
-    baseHP:130, baseKI:110, atk:20, def:14,
+    baseHP:140, baseKI:110, atk:22, def:15,
     ultimate:'Galick Gun', beam:'#b07bff',
     skin:'#cf9160', eyes:'#101a2a', suit:'saiyan',
     look:{pad:'#c9a227', gloves:'#cfd6e4', boots:'#cfd6e4', scar:true},
@@ -947,12 +947,12 @@ const HEROES = {
       {name:'Super Saiyan', threshold:30, mult:2.0, color:'#ffe14d', hairStyle:'slick', hair:'#ffe14d', outfit:'#5a1230', accent:'#cfd6e4'},
       {name:'Super Saiyan 2', threshold:60, mult:2.7, color:'#fff59a', hairStyle:'slick', hair:'#fff29a', outfit:'#5a1230', accent:'#cfd6e4'},
       {name:'Majin Vegeta', threshold:85, mult:3.1, color:'#ff5fd1', hairStyle:'slick', hair:'#141414', outfit:'#1c1c26', accent:'#2a2a38', pad:'#ff5fd1', mark:true, rage:true},
-      {name:'Super Saiyan Blue', threshold:100, mult:3.8, color:'#3fc7ff', hairStyle:'slick', hair:'#3fc7ff', outfit:'#5a1230', accent:'#cfd6e4'},
+      {name:'Super Saiyan Blue', threshold:100, mult:4.0, color:'#3fc7ff', hairStyle:'slick', hair:'#3fc7ff', outfit:'#5a1230', accent:'#cfd6e4'},
     ]
   },
   gohan: {
     id:'gohan', name:'Gohan', role:'Hybrid Prodigy', color:'#b56bff', letter:'G',
-    baseHP:120, baseKI:120, atk:16, def:10,
+    baseHP:125, baseKI:120, atk:16, def:10,
     ultimate:'Father-Son Kamehameha', beam:'#6fd6ff',
     skin:'#f7cfae', eyes:'#3a2a20', suit:'gi', look:{glasses:true},
     forms:[
@@ -960,12 +960,12 @@ const HEROES = {
       {name:'Great Saiyaman', threshold:20, mult:1.3, color:'#c98bff', hairStyle:'messy', hair:'#4a2f1f', outfit:'#2b9c4a', accent:'#e8e8e8'},
       {name:'Super Saiyan', threshold:45, mult:1.9, color:'#ffe14d', hairStyle:'spiky', hair:'#ffe14d', outfit:'#7a4fcf', accent:'#ff9a3f'},
       {name:'Super Saiyan 2', threshold:70, mult:2.6, color:'#fff59a', hairStyle:'spiky', hair:'#fff29a', outfit:'#7a4fcf', accent:'#ff9a3f'},
-      {name:'Ultimate Gohan', threshold:100, mult:3.6, color:'#e9e9f5', hairStyle:'messy', hair:'#4a2f1f', outfit:'#e9e9f5', accent:'#ff7a1a', rage:true},
+      {name:'Ultimate Gohan', threshold:100, mult:4.1, color:'#e9e9f5', hairStyle:'messy', hair:'#4a2f1f', outfit:'#e9e9f5', accent:'#ff7a1a', rage:true},
     ]
   },
   tora: {
     id:'tora', name:'Bardock', role:'Veteran Elite', color:'#3fe0ff', letter:'T', lockCost:300,
-    baseHP:125, baseKI:115, atk:19, def:11,
+    baseHP:125, baseKI:115, atk:18, def:11,
     ultimate:'Thunder Lance', beam:'#ffe14d',
     skin:'#b9794d', eyes:'#10202a', suit:'saiyan',
     look:{pad:'#2a6f8f', gloves:'#9fe9ff', boots:'#9fe9ff'},
@@ -974,12 +974,12 @@ const HEROES = {
       {name:'Storm Rush', threshold:25, mult:1.4, color:'#6fe3ff', hairStyle:'long', hair:'#6fe3ff', outfit:'#1b3a57', accent:'#3fe0ff'},
       {name:'Tempest', threshold:55, mult:2.0, color:'#b8f1ff', hairStyle:'long', hair:'#c9f6ff', outfit:'#1b3a57', accent:'#6fe3ff', rage:true},
       {name:'Thunder God', threshold:85, mult:2.9, color:'#fff6a8', hairStyle:'long', hair:'#fff6a8', outfit:'#23224f', accent:'#ffe14d'},
-      {name:'Sky Sovereign', threshold:100, mult:3.7, color:'#ffffff', hairStyle:'long', hair:'#ffffff', outfit:'#23224f', accent:'#ffe14d', noBrows:true}
+      {name:'Sky Sovereign', threshold:100, mult:3.5, color:'#ffffff', hairStyle:'long', hair:'#ffffff', outfit:'#23224f', accent:'#ffe14d', noBrows:true}
     ]
   },
   mira: {
     id:'mira', name:'Broly', role:'Legendary Warrior', color:'#ffb347', letter:'M', lockCost:500,
-    baseHP:135, baseKI:105, atk:18, def:13,
+    baseHP:160, baseKI:110, atk:24, def:15,
     ultimate:'Dawnbreaker Wave', beam:'#ffb347',
     skin:'#e0a58a', eyes:'#3a1f1f', suit:'gi',
     look:{headband:'#d4a017'},
@@ -988,7 +988,7 @@ const HEROES = {
       {name:'Ember Focus', threshold:20, mult:1.3, color:'#ff8a47', hairStyle:'messy', hair:'#c0392b', outfit:'#e8e8f0', accent:'#d4a017', rage:true},
       {name:'Dawn Blade', threshold:50, mult:1.9, color:'#ffc36b', hairStyle:'spiky', hair:'#ff9a47', outfit:'#e8e8f0', accent:'#d4a017'},
       {name:'Solar Crown', threshold:80, mult:2.8, color:'#ffe08a', hairStyle:'spiky', hair:'#ffd36b', outfit:'#fff4d6', accent:'#e08a17'},
-      {name:'Daybreak', threshold:100, mult:3.6, color:'#fff2c2', hairStyle:'long', hair:'#fff2c2', outfit:'#fff4d6', accent:'#e08a17', noBrows:true}
+      {name:'Daybreak', threshold:100, mult:4.4, color:'#fff2c2', hairStyle:'long', hair:'#fff2c2', outfit:'#fff4d6', accent:'#e08a17', noBrows:true}
     ]
   }
 };
