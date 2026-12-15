@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saiyan Rising — A Warrior's Ascension</title>
 <style>
   :root{
@@ -22,8 +22,6 @@
   *{box-sizing:border-box;}
   html,body{margin:0;height:100%;background:var(--void);color:var(--text);
     font-family:'Trebuchet MS',Verdana,sans-serif;overflow:hidden;}
-  button{touch-action:manipulation;-webkit-tap-highlight-color:transparent;}
-  .hero-card{touch-action:manipulation;}
   #app{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center;}
 
   /* ---------- Starfield / energy backdrop ---------- */
@@ -43,20 +41,14 @@
     border-bottom-width:2px;border-radius:4px;background:#101528;color:var(--text);font:inherit;font-weight:700;}
   @media (hover:none){ .controls-hint{display:none;} }
 
-  .joystick{position:fixed;left:calc(18px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));z-index:25;display:none;touch-action:none;user-select:none;-webkit-user-select:none;}
+  .joystick{position:fixed;left:18px;bottom:18px;z-index:25;display:none;touch-action:none;user-select:none;-webkit-user-select:none;}
   body.touch.in-battle .joystick{display:block;}
   /* touch layout: arena on top, joystick bottom-left, compact action buttons bottom-right */
-  body.touch #battle-screen{padding-bottom:calc(230px + env(safe-area-inset-bottom));}
+  body.touch #battle-screen{padding-bottom:230px;}
   body.touch .stage{--stageH:clamp(220px,36vh,520px);}
-  /* max-height + scroll is a safety net: with every attack unlocked this grid can out-grow the
-     reserved space below, and since the page itself can't scroll those buttons would otherwise
-     be stranded off-screen on short/landscape phones. */
-  body.touch .action-grid{position:fixed;left:calc(176px + env(safe-area-inset-left));right:calc(12px + env(safe-area-inset-right));bottom:calc(14px + env(safe-area-inset-bottom));z-index:24;margin:0;
-    grid-template-columns:repeat(2,1fr);gap:6px;max-height:min(260px,58vh);overflow-y:auto;-webkit-overflow-scrolling:touch;}
-  body.touch .act-btn{padding:9px 4px;font-size:.78rem;min-height:40px;}
-  @media (orientation:landscape) and (min-width:560px){
-    body.touch .action-grid{grid-template-columns:repeat(3,1fr);}
-  }
+  body.touch .action-grid{position:fixed;left:176px;right:12px;bottom:14px;z-index:24;margin:0;
+    grid-template-columns:repeat(2,1fr);gap:6px;}
+  body.touch .act-btn{padding:9px 4px;font-size:.78rem;}
   .act-btn small{opacity:.55;font-size:.7em;font-weight:600;}
   body.touch .act-btn small{display:none;}
   body.touch .vs-mid, body.touch .controls-hint{display:none;}
@@ -74,7 +66,7 @@
   .joy-dir.down{bottom:6px;left:50%;transform:translateX(-50%);}
   .joy-dir.back{left:8px;top:50%;transform:translateY(-50%);}
   .joy-dir.fwd{right:8px;top:50%;transform:translateY(-50%);}
-  .fs-btn{position:fixed;top:calc(12px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));z-index:30;width:42px;height:42px;border-radius:10px;
+  .fs-btn{position:fixed;top:12px;right:14px;z-index:30;width:42px;height:42px;border-radius:10px;
     border:1px solid var(--panel-edge);background:rgba(13,17,32,.85);color:var(--text);font-size:1.25rem;
     cursor:pointer;transition:.15s;}
   .fs-btn:hover{border-color:var(--ki-gold);color:var(--ki-gold);}
@@ -283,7 +275,14 @@
   .shop-row.owned .shop-buy{border-color:#7dffb0;color:#7dffb0;}
   .act-btn.solar{border-color:#fff0a0;color:#fff0a0;} .act-btn.senzu{border-color:#7dffb0;color:#7dffb0;} .act-btn.meteor{border-color:#ff9a5a;color:#ff9a5a;}
   .cam{position:absolute;inset:0;transform-origin:50% 80%;transition:transform .6s cubic-bezier(.3,.7,.3,1);will-change:transform;}
-  .snd-btn{right:calc(64px + env(safe-area-inset-right));}
+  .snd-btn{right:64px;}
+  .leave-btn{right:114px;display:none;width:auto;padding:0 12px;font-size:.8rem;font-weight:700;letter-spacing:.5px;}
+  body.in-battle .leave-btn{display:block;}
+  .leave-box{position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;background:rgba(3,4,10,.78);}
+  .leave-box.on{display:flex;}
+  .leave-card{background:#0e1222;border:1px solid var(--ki-gold);border-radius:14px;padding:22px 24px;max-width:340px;text-align:center;box-shadow:0 0 40px rgba(255,211,107,.25);}
+  .leave-card p{margin:0 0 16px;color:#dfe3ff;line-height:1.5;}
+  .leave-card .menu-btn{margin:6px 0;}
   .decals{position:absolute;inset:0;pointer-events:none;}
   .decal{position:absolute;animation:decalIn .35s ease-out both;}
   .decal svg{width:100%;height:100%;display:block;overflow:visible;}
@@ -366,11 +365,8 @@
   }
 
   .stage.shake{animation:arenaShake .35s;}
-  @keyframes arenaShake{0%,100%{transform:translate(0,0);}
-    20%{transform:translate(calc(-6px * var(--shakeMag,1)),calc(2px * var(--shakeMag,1)));}
-    40%{transform:translate(calc(6px * var(--shakeMag,1)),calc(-3px * var(--shakeMag,1)));}
-    60%{transform:translate(calc(-4px * var(--shakeMag,1)),calc(2px * var(--shakeMag,1)));}
-    80%{transform:translate(calc(3px * var(--shakeMag,1)),calc(-1px * var(--shakeMag,1)));}}
+  @keyframes arenaShake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}
+    50%{transform:translateX(6px);}75%{transform:translateX(-4px);}}
 
   #log{height:clamp(64px,10vh,110px);overflow-y:auto;background:#080a14;border:1px solid var(--panel-edge);border-radius:8px;
     padding:6px 12px;font-size:.85rem;line-height:1.45;margin-bottom:10px;}
@@ -425,6 +421,7 @@
     </div>
   </div>
   <button class="fs-btn snd-btn" id="snd-btn" onclick="toggleSound()" title="Sound on/off" aria-label="Toggle sound">🔊</button>
+  <button class="fs-btn leave-btn" id="leave-btn" onclick="leaveAsk(true)" title="Leave this match" aria-label="Leave this match">⏏ Leave</button>
   <button class="fs-btn" id="fs-btn" onclick="toggleFullscreen()" title="Toggle fullscreen" aria-label="Toggle fullscreen">⛶</button>
 
   <!-- TITLE -->
@@ -435,6 +432,12 @@
     <button class="menu-btn" id="continue-btn" style="display:none" onclick="continueSave()">▶ Continue Journey</button>
     <button class="menu-btn" onclick="goTo('select-screen')">⚔ New Journey</button>
     <button class="menu-btn" id="shop-title-btn" onclick="openShop()">⭐ Unlock Shop</button>
+    <button class="menu-btn" onclick="toggleCodeBox()">🎁 Redeem Code</button>
+    <div class="ach-panel" id="code-box" style="display:none">
+      <input id="code-in" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Enter code" style="width:100%;box-sizing:border-box;background:#0b0d1c;color:#ffd36b;border:1px solid #2a3158;border-radius:8px;padding:10px;font:600 1rem monospace;text-transform:uppercase;letter-spacing:2px;text-align:center">
+      <button class="menu-btn" onclick="redeemCode()">Redeem</button>
+      <p id="code-msg" style="margin:6px 0 0;color:#dfe3ff;font-size:.85rem;min-height:1.2em"></p>
+    </div>
     <button class="menu-btn" onclick="showAchievements()">🏆 Achievements</button>
     <div class="ach-panel" id="ach-panel" style="display:none"></div>
     <button class="menu-btn" onclick="showHowTo()">📖 How To Play</button>
@@ -538,7 +541,7 @@
       <h3>Perks</h3><div id="shop-perks"></div>
       <h3>Auras</h3><div id="shop-auras"></div>
       <h3>Characters</h3><div id="shop-heroes"></div>
-      <button class="menu-btn" onclick="location.reload()">Back</button>
+      <button class="menu-btn" onclick="toTitle()">Back</button>
     </div>
   </div>
 
@@ -561,10 +564,12 @@
     <p class="section-desc" id="end-text"></p>
     <button class="menu-btn" id="ng-btn" style="display:none" onclick="startNgPlus()">♾ New Game+ (harder enemies, keep upgrades)</button>
     <button class="menu-btn" onclick="openShop()">⭐ Unlock Shop</button>
-    <button class="menu-btn" onclick="location.reload()">Return to Title</button>
+    <button class="menu-btn" onclick="toTitle()">Return to Title</button>
   </div>
 </div>
 
+<div class="leave-box" id="leave-box"><div class="leave-card"><p><b>Leave this match?</b><br>You go back to the title screen. Your SP and unlocks are kept, and Continue restarts this chapter from its start. You still earn 5,000 SP, even on the first boss.</p>
+<button class="menu-btn" onclick="leaveNow()">Leave match</button><button class="menu-btn" onclick="leaveAsk(false)">Keep fighting</button></div></div>
 <script>
 /* ============================= CHARACTER ART (shaded SVG fighters) ============================= */
 /* Original illustrations drawn in code. Each fighter is built from layered, gradient-shaded parts
@@ -901,6 +906,7 @@ function setScene(key){
 // Each hero has a transformation ladder. Every form multiplies attack/defense, changes the UI accent
 // colour, and re-skins the character's art (hair, outfit, build, eyes). `suit` picks the costume style.
 /* Unlock points (SP) and unlocked attacks/characters persist between runs in this browser. */
+var MEM = {};   // last-resort copy kept while the page is open, for previews that block all storage
 const META = loadJSON('sr-meta', {sp:0, unlocked:{}});
 if(!META.unlocked) META.unlocked = {};
 function saveMeta(){ saveJSON('sr-meta', META); }
@@ -1132,6 +1138,7 @@ function startStory(){
 }
 function loadChapterStory(){
   state.phase = 'story';
+  try{ if(state.heroId) saveGame(); }catch(e){}
   const ch = CHAPTERS[state.chapterIndex];
   document.getElementById('chapter-tag').textContent = 'Chapter ' + (state.chapterIndex+1) + ' of ' + CHAPTERS.length;
   document.getElementById('story-title').textContent = ch.title;
@@ -1317,14 +1324,9 @@ function caption(text){
   c.classList.add('show');
   setTimeout(()=>c.classList.remove('show'), 700);
 }
-function shakeArena(mag){
+function shakeArena(){
   const a = document.getElementById('stage');
-  a.style.setProperty('--shakeMag', mag || 1);
   a.classList.remove('shake'); void a.offsetWidth; a.classList.add('shake');
-}
-// Short device buzz on supporting browsers (mainly Android Chrome — iOS Safari has no Vibration API).
-function haptic(pattern){
-  try{ if(navigator.vibrate) navigator.vibrate(pattern); }catch(e){}
 }
 /* Positions below are measured from the live fighters, so effects line up whether
    a fighter is on the ground or in the air and at any window size. */
@@ -1359,8 +1361,6 @@ function hitFlash(targetSide, big){
   impactFx(targetSide, big);
   sfx(big ? 'heavy' : 'hit'); camPunch(big ? .07 : .025);
   if(big) addDecal(targetSide,'crater'); else if(Math.random() < .3) addDecal(targetSide,'scorch');
-  // feedback always plays on the player's own device, whichever fighter got hit
-  haptic(targetSide==='player' ? (big ? [0,55,40,85] : 22) : (big ? 30 : 10));
 }
 function lunge(attackerSide){
   const stage = document.getElementById('stage');
@@ -1506,10 +1506,9 @@ function impactFx(side, big){
   const attacker = side==='enemy' ? 'player' : 'enemy';
   const col = beamColor(attacker);
   const pt = fighterPoint(side, 0.42);
-  fxSpark(pt.x, pt.y, col, big?64:20, big?7:4, 650);
-  fxSpark(pt.x, pt.y, '#ffffff', big?22:7, big?8:5, 380);
-  fxRing(pt.x, pt.y, col, big?170:80);
-  if(big){ fxRing(pt.x, pt.y, '#fff', 95); flash(.22, .32); }
+  fxSpark(pt.x, pt.y, col, big?46:20, big?6:4, 600);
+  fxSpark(pt.x, pt.y, '#ffffff', big?14:7, big?7:5, 350);
+  fxRing(pt.x, pt.y, col, big?150:80);
   hitStop(big?130:65);
 }
 function hitStop(ms){
@@ -1675,8 +1674,7 @@ function transformSeq(side){
     const pt = fighterPoint(side, .45);
     [0,110,230].forEach((t,i)=>setTimeout(()=>fxRing(pt.x, pt.y, form.color, 120+i*70), t));
     fxSpark(pt.x, pt.y, form.color, 60, 6, 800); fxSpark(pt.x, pt.y, '#fff', 20, 8, 500);
-    addDecal(side, 'crater'); hitStop(110); shakeArena(1.6); camPunch(.08);
-    if(side==='player') haptic([0,40,50,60]);
+    addDecal(side, 'crater'); hitStop(110); shakeArena(); camPunch(.08);
   }, 700);
   setTimeout(()=>camRelease(), 1600);
 }
@@ -1706,8 +1704,7 @@ function cinematicUltimate(dmg){
   }, 960);
   setTimeout(()=>{
     state.holdEnemyHp = null; renderBattle();
-    hitFlash('enemy', true); popDamage('enemy', '-'+dmg); shakeArena(2.2); flash(.9, .8); addDecal('enemy', 'crater'); camPunch(.1);
-    haptic([0,70,50,110,40,60]);
+    hitFlash('enemy', true); popDamage('enemy', '-'+dmg); shakeArena(); flash(.9, .8); addDecal('enemy', 'crater'); camPunch(.1);
   }, 960 + 600);
   setTimeout(()=>{ cine.classList.remove('on'); dim.classList.remove('on'); cine.innerHTML = ''; camRelease(); }, 960 + 600 + 650);
 }
@@ -1878,8 +1875,19 @@ const ACHS = {
   form_up:['Power Up','Transform during a fight'], clutch:['Clutch','Win a fight with under 15% HP'],
   srank:['Flawless','Earn an S rank'], legend:['Legend','Finish the story'], hardcore:['Hardcore','Finish the story on Hard']
 };
-function loadJSON(k, d){ try{ const v = JSON.parse(localStorage.getItem(k)); return v || d; }catch(e){ return d; } }
-function saveJSON(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+function ckGet(k){ try{ const m = document.cookie.match(new RegExp('(?:^|; )'+k+'=([^;]*)')); return m ? decodeURIComponent(m[1]) : null; }catch(e){ return null; } }
+function ckSet(k, str){ try{ document.cookie = k+'='+encodeURIComponent(str)+'; max-age=31536000; path=/; SameSite=Lax'; }catch(e){} }
+function loadJSON(k, d){
+  let raw = null; try{ raw = localStorage.getItem(k); }catch(e){}
+  if(raw == null) raw = ckGet(k);
+  if(raw == null && k in MEM) raw = MEM[k];
+  try{ const v = JSON.parse(raw); return v || d; }catch(e){ return d; }
+}
+function saveJSON(k, v){
+  const str = JSON.stringify(v); MEM[k] = str;
+  try{ localStorage.setItem(k, str); }catch(e){}
+  if(str.length < 3000) ckSet(k, str);   // backup copy for browsers that drop localStorage
+}
 const ACH_DONE = loadJSON('sr-ach', {}), PROF = loadJSON('sr-prof', {fights:0, wins:0, s:0, best:0});
 function achieve(id){
   if(ACH_DONE[id] || !ACHS[id]) return;
@@ -1909,7 +1917,7 @@ function gradeFight(){
   if(st.turns <= par && dmgPct < .25) rank = 'S'; else if(st.turns <= par+4 && dmgPct < .55) rank = 'A'; else if(dmgPct < .9) rank = 'B';
   const pts = 2 + ({S:2, A:1, B:0, C:0})[rank];
   state.points += pts;
-  const sp = 40; awardSP(sp);
+  const sp = 5000; awardSP(sp);
   PROF.fights++; PROF.wins++; if(rank==='S') PROF.s++; PROF.best = Math.max(PROF.best, st.maxCombo); saveJSON('sr-prof', PROF);
   achieve('first_win');
   if(st.damageTaken === 0) achieve('untouchable');
@@ -1922,7 +1930,7 @@ function showTraining(res){
   state.phase = 'train';
   const hr = document.getElementById('tr-rank'); hr.textContent = res.rank; hr.className = 'rank-letter r'+res.rank;
   document.getElementById('tr-stats').innerHTML =
-    `<div><b>${res.turns}</b><small>turns (par ${res.par})</small></div><div><b>${res.dmg}</b><small>damage taken</small></div><div><b>${res.combo}</b><small>best combo</small></div><div><b>+${res.pts}</b><small>training points</small></div><div><b>+${res.sp}</b><small>unlock points (SP)</small></div>`;
+    `<div><b>${res.turns}</b><small>turns (par ${res.par})</small></div><div><b>${res.dmg}</b><small>damage taken</small></div><div><b>${res.combo}</b><small>best combo</small></div><div><b>+${res.pts}</b><small>training points</small></div><div><b>+${fmtSP(res.sp)}</b><small>unlock points (SP)</small></div>`;
   renderTraining();
   goTo('train-screen');
 }
@@ -1943,6 +1951,20 @@ function buyUpgrade(id){
 }
 function leaveTraining(){ if(state.phase !== 'train') return; saveGame(); loadChapterStory(); }
 function saveGame(){ saveJSON('sr-save', {heroId:state.heroId, chapterIndex:state.chapterIndex, up:state.upgrades, points:state.points, diff:state.difficulty, ng:state.ng||0}); }
+
+function toTitle(){
+  state.phase = 'menu'; state.turnLock = false; state.moveActive = false; state.player = null; state.enemy = null; state.heroId = null;
+  state.upgrades = {power:0,defense:0,ki:0,vitality:0}; state.points = 0; state.ng = 0; state.chapterIndex = 0;
+  navLock = false;
+  try{ clearMoveInput(); camRelease(); clearDecals(); }catch(e){}
+  { const c=document.getElementById('cine'), d=document.getElementById('cine-dim'); if(c){c.classList.remove('on');c.innerHTML='';} if(d) d.classList.remove('on'); }
+  leaveAsk(false);
+  const ng = document.getElementById('ng-btn'); if(ng) ng.style.display = 'none';
+  const cb = document.getElementById('confirm-btn'); if(cb) cb.disabled = true;
+  try{ renderRoster(); }catch(e){}
+  refreshContinue(); refreshShopLabel();
+  goTo('title-screen');
+}
 function refreshContinue(){
   const sv = loadJSON('sr-save', null), b = document.getElementById('continue-btn');
   if(b) b.style.display = (sv && HEROES[sv.heroId] && sv.chapterIndex < CHAPTERS.length) ? '' : 'none';
@@ -1960,6 +1982,22 @@ function startNgPlus(){
   document.getElementById('ng-btn').style.display = 'none';
   saveGame(); loadChapterStory();
 }
+
+
+/* ---- redeem codes: each one pays SP once per save ---- */
+const CODES = {SAIYAN:1000, KAKAROT:2500, SUPERSAIYAN:5000, OVER9000:9000, ASCEND:20000, LEGEND:50000};
+function toggleCodeBox(){ const b = document.getElementById('code-box'); const on = b.style.display==='none'; b.style.display = on ? 'block' : 'none'; if(on) document.getElementById('code-in').focus(); }
+function redeemCode(){
+  const inp = document.getElementById('code-in'), msg = document.getElementById('code-msg');
+  const c = inp.value.trim().toUpperCase().replace(/\s+/g,'');
+  META.codes = META.codes || {};
+  if(!c){ msg.textContent = 'Type a code first.'; return; }
+  if(!(c in CODES)){ msg.textContent = 'No code matches "' + c + '". Check the spelling.'; return; }
+  if(META.codes[c]){ msg.textContent = 'You already used that code.'; return; }
+  META.codes[c] = 1; awardSP(CODES[c]); refreshShopLabel();
+  msg.textContent = '+' + fmtSP(CODES[c]) + ' SP added!'; inp.value = '';
+}
+document.addEventListener('keydown', e=>{ if(e.key==='Enter' && document.activeElement && document.activeElement.id==='code-in') redeemCode(); });
 setTimeout(refreshContinue, 0);
 
 /* ---- unlock shop: attacks and characters bought with SP ---- */
@@ -1982,10 +2020,11 @@ const AURAS = {aura_red:['Crimson Aura','#ff3b3b'], aura_green:['Emerald Aura','
 const SHOP_AURAS = Object.keys(AURAS).map(id=>({id, name:AURAS[id][0], color:AURAS[id][1], cost:60, desc:'Recolors your aura and your energy beams.'}));
 function findShopItem(id){ return SHOP_ATTACKS.concat(SHOP_PERKS, SHOP_AURAS).find(x=>x.id===id) || HEROES[id]; }
 function auraColor(form){ const c = META.equip && AURAS[META.equip]; return c ? c[1] : form.color; }
+function fmtSP(n){ n = n||0; if(n < 1e21) return String(Math.round(n)); const [m,e] = n.toExponential(12).split('e'); const d = m.replace('.','').replace(/0+$/,''); const x = +e; return d + '0'.repeat(Math.max(0, x - d.length + 1)); }
 function awardSP(n){ META.sp = (META.sp||0) + n; saveMeta(); }
 function openShop(){ renderShop(); goTo('shop-screen'); }
 function renderShop(){
-  document.getElementById('sp-bal').textContent = META.sp || 0;
+  document.getElementById('sp-bal').textContent = fmtSP(META.sp);
   const row = (id, ico, name, desc, cost)=>{
     const owned = !!META.unlocked[id], can = (META.sp||0) >= cost, isAura = !!AURAS[id];
     let btn;
@@ -2011,7 +2050,7 @@ function buyUnlock(id){
   saveMeta();
   sfx('win'); renderShop(); renderRoster(); refreshShopLabel();
 }
-function refreshShopLabel(){ const b = document.getElementById('shop-title-btn'); if(b) b.textContent = `⭐ Unlock Shop (${META.sp||0} SP)`; }
+function refreshShopLabel(){ const b = document.getElementById('shop-title-btn'); if(b) b.textContent = `⭐ Unlock Shop (${fmtSP(META.sp)} SP)`; }
 setTimeout(refreshShopLabel, 0);
 
 /* ---- unlockable attacks (available to every warrior once bought) ---- */
@@ -2138,7 +2177,7 @@ function doAction(kind){
     const adj = traitAdjust(e, 'melee', dmg); dmg = adj.d; e.hp -= dmg;
     logMsg(`☄ ${p.def.name} crashes down like a meteor ${dmg>0?`for ${dmg} damage!`:'but only hits an afterimage!'}`, 'player-line');
     caption('METEOR STRIKE!'); lunge('player'); setPose('player','kick',600); afterimages('player',4,'#ff9a5a');
-    setTimeout(()=>{ if(adj.evaded) popDamage('enemy','EVADED','miss'); else { hitFlash('enemy', true); popDamage('enemy','-'+dmg); shakeArena(1.6); } }, 300);
+    setTimeout(()=>{ if(adj.evaded) popDamage('enemy','EVADED','miss'); else { hitFlash('enemy', true); popDamage('enemy','-'+dmg); shakeArena(); } }, 300);
   } else if(kind==='surge'){
     p.cd = p.cd || {};
     if(p.ki < 20 || p.cd.surge > 0 || p.surge){ logMsg(p.surge ? 'Power Surge is already charged.' : p.cd.surge>0 ? 'Power Surge is recharging.' : 'Not enough Ki for Power Surge (needs 20).', 'sys-line'); state.turnLock=false; renderActions(); return; }
@@ -2369,17 +2408,21 @@ function chapterVictory(){
 function victoryFinal(){
   state.phase = 'final';
   achieve('legend'); if(state.difficulty==='hard') achieve('hardcore');
-  try{ localStorage.removeItem('sr-save'); }catch(e){}
+  delete MEM['sr-save']; try{ localStorage.removeItem('sr-save'); }catch(e){} try{ document.cookie='sr-save=; max-age=0; path=/'; }catch(e){}
   document.getElementById('ng-btn').style.display = '';
   document.getElementById('end-icon').textContent='🏆';
   document.getElementById('end-title').textContent='The Universe is Saved';
   document.getElementById('end-text').textContent =
     `${state.player.def.name} has overcome every rival, ascending through every form of power, `+
     `and stands victorious as peace returns to the world. Your legend as a true Saiyan warrior is complete.`;
-  { const sp = 30 + (state.difficulty==='hard' ? 20 : 0); awardSP(sp); document.getElementById('end-text').textContent += ` You earned ${sp} unlock points (SP) — spend them in the Unlock Shop.`; }
+  document.getElementById('end-text').textContent += ' Spend your unlock points (SP) in the Unlock Shop.';
   goTo('end-screen');
 }
 
+
+function leaveAsk(on){ const b = document.getElementById('leave-box'); if(b) b.classList.toggle('on', !!on); }
+function leaveNow(){ if(state.phase==='over') return; state.phase = 'over'; state.turnLock = true; try{ awardSP(5000); if(state.player) saveGame(); }catch(e){} toTitle(); }
+document.addEventListener('keydown', e=>{ if(e.key==='Escape' && document.body.classList.contains('in-battle')) leaveAsk(!document.getElementById('leave-box').classList.contains('on')); });
 function gameOver(){ gameOver2(); }
 function gameOver2(){
   sfx('lose');
