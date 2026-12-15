@@ -443,6 +443,7 @@
     <button class="menu-btn" id="continue-btn" style="display:none" onclick="continueSave()">▶ Continue Journey</button>
     <button class="menu-btn" onclick="goTo('select-screen')">⚔ New Journey</button>
     <button class="menu-btn" id="shop-title-btn" onclick="openShop()">⭐ Unlock Shop</button>
+    <button class="menu-btn" id="newgame-btn" onclick="newGameAsk(true)">🗑 New Game</button>
     <button class="menu-btn" onclick="toggleCodeBox()">🎁 Redeem Code</button>
     <div class="ach-panel" id="code-box" style="display:none">
       <input id="code-in" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Enter code" style="width:100%;box-sizing:border-box;background:#0b0d1c;color:#ffd36b;border:1px solid #2a3158;border-radius:8px;padding:10px;font:600 1rem monospace;text-transform:uppercase;letter-spacing:2px;text-align:center">
@@ -579,6 +580,12 @@
   </div>
 </div>
 
+<div class="leave-box" id="new-box"><div class="leave-card"><p><b>Start a new game?</b><br>Choose what to erase. This can't be undone.</p>
+<button class="menu-btn" onclick="eraseProgress(false)">Erase story progress</button>
+<p style="margin:0 0 6px;font-size:.8rem;color:#9aa1c6">Keeps your SP, unlocks and achievements.</p>
+<button class="menu-btn" onclick="eraseProgress(true)">Erase everything</button>
+<p style="margin:0 0 6px;font-size:.8rem;color:#9aa1c6">Also removes SP, unlocks, codes used and achievements.</p>
+<button class="menu-btn" onclick="newGameAsk(false)">Cancel</button></div></div>
 <div class="leave-box" id="leave-box"><div class="leave-card"><p><b>Leave this match?</b><br>You go back to the title screen. Your SP and unlocks are kept, and Continue restarts this chapter from its start. You still earn 5,000 SP, even on the first boss.</p>
 <button class="menu-btn" onclick="leaveNow()">Leave match</button><button class="menu-btn" onclick="leaveAsk(false)">Keep fighting</button></div></div>
 <script>
@@ -1985,6 +1992,23 @@ function toTitle(){
   try{ renderRoster(); }catch(e){}
   refreshContinue(); refreshShopLabel();
   goTo('title-screen');
+}
+
+/* ---- new game: erase progress from the title screen ---- */
+function eraseKey(k){ delete MEM[k]; try{ localStorage.removeItem(k); }catch(e){} try{ document.cookie = k+'=; max-age=0; path=/'; }catch(e){} }
+function newGameAsk(on){ if(on && state.phase !== 'menu') return; const b = document.getElementById('new-box'); if(b) b.classList.toggle('on', !!on); }
+function eraseProgress(all){
+  if(state.phase !== 'menu') return;
+  eraseKey('sr-save');
+  if(all){
+    META.sp = 0; META.unlocked = {}; META.codes = {}; META.equip = null; saveMeta();
+    for(const k in ACH_DONE) delete ACH_DONE[k]; saveJSON('sr-ach', ACH_DONE);
+    PROF.fights = 0; PROF.wins = 0; PROF.s = 0; PROF.best = 0; saveJSON('sr-prof', PROF);
+  }
+  newGameAsk(false);
+  try{ renderRoster(); }catch(e){}
+  refreshContinue(); refreshShopLabel();
+  const m = document.getElementById('code-msg'); if(m) m.textContent = '';
 }
 function refreshContinue(){
   const sv = loadJSON('sr-save', null), b = document.getElementById('continue-btn');
