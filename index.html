@@ -925,7 +925,7 @@ function heroLocked(h){ return !!h.lockCost && !META.unlocked[h.id]; }
 const HEROES = {
   goku: {
     id:'goku', name:'Goku', role:'Earth-Raised Saiyan', color:'#ff7a1a', letter:'G',
-    baseHP:140, baseKI:100, atk:20, def:13,
+    baseHP:140, baseKI:100, atk:22, def:15,
     ultimate:'Kamehameha', beam:'#4fc3ff',
     skin:'#f0b78c', eyes:'#181818', suit:'gi', look:{headband:'#b8322c'},
     forms:[
@@ -933,12 +933,12 @@ const HEROES = {
       {name:'Kaioken', threshold:25, mult:1.4, color:'#ff4d4d', hairStyle:'spiky', hair:'#1a1a1a', outfit:'#1f8f86', accent:'#b8322c', rage:true},
       {name:'Super Saiyan', threshold:50, mult:1.9, color:'#ffe14d', hairStyle:'spiky', hair:'#ffe14d', outfit:'#1f8f86', accent:'#b8322c'},
       {name:'Super Saiyan 2', threshold:75, mult:2.5, color:'#fff59a', hairStyle:'spiky', hair:'#fff29a', outfit:'#1f8f86', accent:'#b8322c'},
-      {name:'Super Saiyan 3', threshold:100, mult:3.6, color:'#ffd23f', hairStyle:'long', hair:'#ffd23f', outfit:'#1f8f86', accent:'#b8322c', noBrows:true},
+      {name:'Super Saiyan 3', threshold:100, mult:4.0, color:'#ffd23f', hairStyle:'long', hair:'#ffd23f', outfit:'#1f8f86', accent:'#b8322c', noBrows:true},
     ]
   },
   vegeta: {
     id:'vegeta', name:'Vegeta', role:'Prideful Prince', color:'#3fc7ff', letter:'V',
-    baseHP:140, baseKI:110, atk:22, def:15,
+    baseHP:135, baseKI:110, atk:20, def:13,
     ultimate:'Galick Gun', beam:'#b07bff',
     skin:'#cf9160', eyes:'#101a2a', suit:'saiyan',
     look:{pad:'#c9a227', gloves:'#cfd6e4', boots:'#cfd6e4', scar:true},
@@ -947,7 +947,7 @@ const HEROES = {
       {name:'Super Saiyan', threshold:30, mult:2.0, color:'#ffe14d', hairStyle:'slick', hair:'#ffe14d', outfit:'#5a1230', accent:'#cfd6e4'},
       {name:'Super Saiyan 2', threshold:60, mult:2.7, color:'#fff59a', hairStyle:'slick', hair:'#fff29a', outfit:'#5a1230', accent:'#cfd6e4'},
       {name:'Majin Vegeta', threshold:85, mult:3.1, color:'#ff5fd1', hairStyle:'slick', hair:'#141414', outfit:'#1c1c26', accent:'#2a2a38', pad:'#ff5fd1', mark:true, rage:true},
-      {name:'Super Saiyan Blue', threshold:100, mult:4.0, color:'#3fc7ff', hairStyle:'slick', hair:'#3fc7ff', outfit:'#5a1230', accent:'#cfd6e4'},
+      {name:'Super Saiyan Blue', threshold:100, mult:3.6, color:'#3fc7ff', hairStyle:'slick', hair:'#3fc7ff', outfit:'#5a1230', accent:'#cfd6e4'},
     ]
   },
   gohan: {
